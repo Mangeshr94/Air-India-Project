@@ -1,4 +1,3 @@
-//This apex class is created to handle the trigger events for Flight_Booking__c object. It manages PNR assignment, seat duplication validation, and flight inventory synchronization.
 public with sharing class FlightBookingTriggerHandler extends TriggerHandler {
     protected override void beforeInsert(List<sObject> newList) {
         assignPNRNumbers((List<Flight_Booking__c>) newList);
