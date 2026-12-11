@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_02_Ticket_Price_Positive</fullName>
+    <active>true</active>
+    <errorConditionFormula>Ticket_Price__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>Ticket_Price__c</errorDisplayField>
+    <errorMessage>Ticket fare must be greater than INR 0.00.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Available_Seats__c</fullName>
+    <formula>Aircraft__r.Total_Capacity__c - Booked_Seats_Count__c</formula>
+    <label>Available Seats</label>
+    <precision>18</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

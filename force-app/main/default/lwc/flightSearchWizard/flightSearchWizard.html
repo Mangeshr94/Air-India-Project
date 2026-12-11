@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Air India Flight Search" icon-name="custom:custom20">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input label="Source Airport (IATA)" value={sourceAirport} onchange={handleSourceChange} placeholder="DEL"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input label="Destination Airport (IATA)" value={destinationAirport} onchange={handleDestChange} placeholder="BOM"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input type="date" label="Travel Date" value={travelDate} onchange={handleDateChange}></lightning-input>
+                </div>
+            </div>
+            <lightning-button variant="brand" label="Search Flights" onclick={handleSearch} class="slds-m-bottom_medium"></lightning-button>
+            <template if:true={flights}>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th>Flight No</th>
+                            <th>Route</th>
+                            <th>Departure</th>
+                            <th>Economy Fare</th>
+                            <th>Available Seats</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={flights} for:item="f">
+                            <tr key={f.Id}>
+                                <td><b>{f.Name}</b></td>
+                                <td>{f.Route__r.Route_Name__c}</td>
+                                <td><lightning-formatted-date-time value={f.Departure_Time__c} hour="2-digit" minute="2-digit"></lightning-formatted-date-time></td>
+                                <td>₹{f.Economy_Price__c}</td>
+                                <td><span class="slds-badge slds-theme_success">{f.Available_Seats__c}</span></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+        </div>
+    </lightning-card>
+</template>

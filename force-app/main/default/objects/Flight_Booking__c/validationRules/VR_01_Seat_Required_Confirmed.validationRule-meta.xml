@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_01_Seat_Required_Confirmed</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Booking_Status__c, 'Confirmed'), ISBLANK(Seat_Number__c))</errorConditionFormula>
+    <errorDisplayField>Seat_Number__c</errorDisplayField>
+    <errorMessage>A valid seat number must be allocated prior to confirming a flight booking.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_06_Source_Dest_Different</fullName>
+    <active>true</active>
+    <errorConditionFormula>Source_Airport__c = Destination_Airport__c</errorConditionFormula>
+    <errorDisplayField>Destination_Airport__c</errorDisplayField>
+    <errorMessage>Destination airport cannot be the same as the Source airport.</errorMessage>
+</ValidationRule>
